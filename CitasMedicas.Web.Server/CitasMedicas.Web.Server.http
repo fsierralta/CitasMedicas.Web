@@ -1,0 +1,11 @@
+@CitasMedicas.Web.Server_HostAddress = http://localhost:5113
+
+GET {{CitasMedicas.Web.Server_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{CitasMedicas.Web.Server_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,245 @@
+.receipt-preview-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    overflow: auto;
+    padding: 18px;
+    background: #123d4380;
+    backdrop-filter: blur(7px);
+}
+
+.receipt-preview-actions {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    width: min(100%, 794px);
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.receipt-preview-actions button {
+    padding: 10px 15px;
+    border: 1px solid #b9dcd4;
+    border-radius: 8px;
+    color: #087c70;
+    background: white;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.receipt-preview-actions .receipt-print-button {
+    color: white;
+    background: #0c9b8a;
+}
+
+.payment-receipt {
+    box-sizing: border-box;
+    display: flex;
+    width: min(100%, 794px);
+    min-height: 780px;
+    flex-direction: column;
+    padding: 54px 60px;
+    color: #1d3540;
+    background: white;
+    box-shadow: 0 15px 50px #173c4740;
+    font-family: Arial, sans-serif;
+}
+
+.payment-receipt-header,
+.payment-receipt-brand {
+    display: flex;
+    align-items: center;
+}
+
+.payment-receipt-header {
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 22px;
+    border-bottom: 2px solid #0c9b8a;
+}
+
+.payment-receipt-brand {
+    gap: 13px;
+}
+
+.payment-receipt-mark {
+    display: grid;
+    width: 46px;
+    height: 46px;
+    flex: 0 0 46px;
+    place-items: center;
+    border-radius: 14px;
+    color: white;
+    background: #0c9b8a;
+    font-size: 25px;
+}
+
+.payment-receipt-brand h1 {
+    margin: 0;
+    color: #173c47;
+    font-size: 20px;
+}
+
+.payment-receipt-brand p {
+    margin: 5px 0 0;
+    color: #607880;
+    font-size: 11px;
+}
+
+.payment-receipt-number {
+    display: grid;
+    gap: 5px;
+    text-align: right;
+}
+
+.payment-receipt-number span {
+    color: #829699;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.payment-receipt-number strong {
+    color: #173c47;
+    font-size: 18px;
+}
+
+.payment-receipt-status {
+    align-self: flex-start;
+    margin-top: 30px;
+    padding: 7px 11px;
+    border-radius: 20px;
+    color: #137964;
+    background: #e8f6f2;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .8px;
+}
+
+.payment-receipt-amount {
+    display: grid;
+    gap: 8px;
+    margin: 22px 0 30px;
+    padding: 22px;
+    border: 1px solid #dce8e5;
+    border-radius: 10px;
+    background: #f8fbfa;
+}
+
+.payment-receipt-amount span,
+.payment-receipt-details span {
+    color: #71878b;
+    font-size: 10px;
+}
+
+.payment-receipt-amount strong {
+    color: #087c70;
+    font-size: 32px;
+}
+
+.payment-receipt-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 24px;
+    border-top: 1px solid #e8efed;
+}
+
+.payment-receipt-details > div {
+    display: grid;
+    min-height: 70px;
+    align-content: center;
+    gap: 7px;
+    border-bottom: 1px solid #e8efed;
+}
+
+.payment-receipt-details strong {
+    color: #173c47;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.payment-receipt-reference {
+    grid-column: 1 / -1;
+}
+
+.payment-receipt-footer {
+    display: grid;
+    gap: 5px;
+    margin-top: auto;
+    padding-top: 35px;
+    color: #607880;
+    text-align: center;
+    font-size: 10px;
+}
+
+.payment-receipt-footer strong {
+    margin-bottom: 2px;
+    color: #173c47;
+    font-size: 12px;
+}
+
+.payment-receipt-note {
+    margin: 22px 0 0;
+    color: #829699;
+    text-align: center;
+    font-size: 10px;
+}
+
+@page {
+    size: A4;
+    margin: 12mm;
+}
+
+@media print {
+    body * {
+        visibility: hidden !important;
+    }
+
+    .receipt-preview-backdrop,
+    .receipt-preview-backdrop * {
+        visibility: visible !important;
+    }
+
+    .receipt-preview-backdrop {
+        position: absolute !important;
+        inset: 0 !important;
+        display: block !important;
+        overflow: visible !important;
+        padding: 0 !important;
+        background: white !important;
+        backdrop-filter: none !important;
+    }
+
+    .receipt-preview-actions {
+        display: none !important;
+    }
+
+    .payment-receipt {
+        width: 100% !important;
+        min-height: 265mm !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        page-break-inside: avoid;
+    }
+}
+
+@media (max-width: 600px) {
+    .receipt-preview-backdrop {
+        padding: 10px;
+    }
+
+    .payment-receipt {
+        min-height: 700px;
+        padding: 30px 24px;
+    }
+
+    .payment-receipt-amount strong {
+        font-size: 27px;
+    }
+}

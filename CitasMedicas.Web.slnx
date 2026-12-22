@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="citasmedicas.web.client/citasmedicas.web.client.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="CitasMedicas.Web.Server/CitasMedicas.Web.Server.csproj" />
+</Solution>
